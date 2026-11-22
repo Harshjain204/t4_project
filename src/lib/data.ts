@@ -4,7 +4,10 @@ import type { Payout, Settings, SiteData, Video } from "./types";
 
 export async function getSiteData(): Promise<SiteData> {
   const sb = getServerClient();
-  if (!sb) return { settings: demoSettings, payouts: demoPayouts, videos: demoVideos, demo: true };
+  if (!sb) {
+    const payouts = [...demoPayouts].sort((a, b) => b.payout_date.localeCompare(a.payout_date));
+    return { settings: demoSettings, payouts, videos: demoVideos, demo: true };
+  }
 
   const [s, p, v] = await Promise.all([
     sb.from("settings").select("*").eq("id", 1).maybeSingle(),
