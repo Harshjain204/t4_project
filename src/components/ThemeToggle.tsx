@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Bolt } from "./Lightning";
 
-type Theme = "terminal" | "luxury";
+type Theme = "terminal" | "mindset";
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("terminal");
+  const [theme, setTheme] = useState<Theme>("mindset");
 
   useEffect(() => {
     const current = document.documentElement.dataset.theme as Theme | undefined;
@@ -21,19 +22,20 @@ export default function ThemeToggle() {
   };
 
   return (
-    <div className="flex items-center rounded-theme border border-line bg-surface/80 p-1 text-xs font-mono" role="radiogroup" aria-label="Site theme">
-      {(["terminal", "luxury"] as Theme[]).map((t) => (
+    <div className="flex items-center rounded-theme border border-line bg-surface/80 p-1 text-xs font-mono" role="radiogroup" aria-label="Site design">
+      {(["mindset", "terminal"] as Theme[]).map((t) => (
         <button
           key={t}
           role="radio"
           aria-checked={theme === t}
+          aria-label={t === "terminal" ? "Terminal design" : "Mindset design"}
           onClick={() => choose(t)}
-          className={`rounded-theme px-2.5 py-1.5 uppercase sm:px-3 tracking-wider transition ${
-            theme === t ? "bg-accent text-bg" : "text-muted hover:text-fg"
+          className={`flex items-center rounded-theme px-2.5 py-1.5 uppercase tracking-wider transition sm:px-3 ${
+            theme === t ? "bg-accent text-white" : "text-muted hover:text-fg"
           }`}
         >
-          {t === "terminal" ? "▮" : "◆"}
-          <span className="ml-1.5 hidden sm:inline">{t === "terminal" ? "Terminal" : "Luxury"}</span>
+          {t === "terminal" ? <span aria-hidden>&gt;_</span> : <Bolt className="h-3.5 w-3.5" />}
+          <span className="ml-1.5 hidden sm:inline">{t === "terminal" ? "Terminal" : "Mindset"}</span>
         </button>
       ))}
     </div>

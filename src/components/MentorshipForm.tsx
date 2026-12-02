@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import SectionHeader from "./SectionHeader";
+import { Bolt } from "./Lightning";
 
 const perks = [
   "Live screen-share sessions reviewing YOUR trades",
@@ -45,7 +46,7 @@ export default function MentorshipForm() {
               <li key={p} className="flex gap-3">
                 <span className="mt-0.5 text-accent">
                   <span className="t-only font-mono">[✓]</span>
-                  <span className="l-only">◆</span>
+                  <span className="m-only"><Bolt className="h-4 w-4" /></span>
                 </span>
                 <span className="text-fg/90">{p}</span>
               </li>

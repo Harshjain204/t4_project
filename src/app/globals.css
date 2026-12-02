@@ -2,42 +2,50 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ============ THEME 1: TERMINAL (default) ============ */
+/*
+  Two switchable designs, both taken from the T4 Mindset brand art
+  (black night sky, electric-blue lightning, chrome lettering):
+  - "terminal": the trading-terminal layout, recoloured to the brand blue
+  - "mindset":  the full brand revamp (banner hero, chrome italic type, lightning)
+*/
+
+/* ============ DESIGN 1: TERMINAL (brand blue) ============ */
 :root,
 [data-theme="terminal"] {
-  --bg: 4 7 10;
-  --surface: 10 15 21;
-  --surface-2: 15 22 30;
-  --border: 30 42 56;
-  --text: 214 226 236;
-  --muted: 118 137 158;
-  --accent: 0 255 156;
-  --accent-2: 0 209 255;
-  --up: 0 255 156;
-  --down: 255 59 92;
+  --bg: 3 6 13;
+  --surface: 7 12 24;
+  --surface-2: 11 19 36;
+  --border: 26 42 74;
+  --text: 216 228 248;
+  --muted: 122 142 180;
+  --accent: 46 128 255;
+  --accent-2: 110 198 255;
+  --up: 77 170 255;
+  --down: 255 64 96;
   --font-display: var(--font-mono-family);
   --font-body: var(--font-sans-family);
   --font-mono: var(--font-mono-family);
   --radius: 4px;
-  --glow: 0 0 24px rgb(0 255 156 / 0.35);
+  --glow: 0 0 24px rgb(46 128 255 / 0.45);
+  color-scheme: dark;
 }
 
-/* ============ THEME 2: LUXURY ============ */
-[data-theme="luxury"] {
-  --bg: 9 8 6;
-  --surface: 19 17 13;
-  --surface-2: 27 24 18;
-  --border: 58 49 33;
-  --text: 244 236 219;
-  --muted: 163 150 125;
-  --accent: 212 175 55;
-  --accent-2: 247 222 140;
-  --up: 212 175 55;
-  --down: 224 93 93;
-  --font-display: var(--font-serif-family);
+/* ============ DESIGN 2: T4 MINDSET (brand revamp) ============ */
+[data-theme="mindset"] {
+  --bg: 2 4 11;
+  --surface: 6 11 26;
+  --surface-2: 10 18 40;
+  --border: 32 60 125;
+  --text: 238 243 255;
+  --muted: 142 162 204;
+  --accent: 31 107 255;
+  --accent-2: 125 192 255;
+  --up: 77 170 255;
+  --down: 255 70 92;
+  --font-display: var(--font-brand-family);
   --font-body: var(--font-sans-family);
-  --radius: 16px;
-  --glow: 0 0 32px rgb(212 175 55 / 0.25);
+  --radius: 3px;
+  --glow: 0 0 28px rgb(31 107 255 / 0.6), 0 0 2px rgb(125 192 255 / 0.9);
 }
 
 html {
@@ -51,13 +59,13 @@ body {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 ::selection {
-  background: rgb(var(--accent) / 0.3);
+  background: rgb(var(--accent) / 0.35);
 }
 
-/* Show/hide content per theme */
-[data-theme="luxury"] .t-only { display: none !important; }
-[data-theme="terminal"] .l-only,
-:root:not([data-theme]) .l-only { display: none !important; }
+/* Show/hide content per design */
+[data-theme="mindset"] .t-only { display: none !important; }
+[data-theme="terminal"] .m-only,
+:root:not([data-theme]) .m-only { display: none !important; }
 
 /* Page backdrop */
 .backdrop {
@@ -68,108 +76,212 @@ body {
 }
 [data-theme="terminal"] .backdrop {
   background-image:
-    linear-gradient(rgb(var(--accent) / 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(var(--accent) / 0.045) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 0%, rgb(var(--accent) / 0.12), transparent 60%);
+    linear-gradient(rgb(var(--accent) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent) / 0.06) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 0%, rgb(var(--accent) / 0.16), transparent 60%);
   background-size: 48px 48px, 48px 48px, 100% 100%;
 }
 [data-theme="terminal"] .backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, rgb(0 0 0 / 0.2) 0 1px, transparent 1px 3px);
 }
-[data-theme="luxury"] .backdrop {
+[data-theme="mindset"] .backdrop {
   background:
-    radial-gradient(ellipse at 15% 0%, rgb(var(--accent) / 0.16), transparent 50%),
-    radial-gradient(ellipse at 85% 100%, rgb(var(--accent) / 0.08), transparent 50%);
+    radial-gradient(ellipse 60% 40% at 10% 15%, rgb(var(--accent) / 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 95% 60%, rgb(var(--accent) / 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 40% 110%, rgb(var(--accent) / 0.14), transparent 70%),
+    rgb(var(--bg));
 }
 
 @layer components {
-/* Cards */
-.card {
-  background: rgb(var(--surface) / 0.85);
-  border: 1px solid rgb(var(--border));
-  border-radius: var(--radius);
-  backdrop-filter: blur(6px);
-}
-[data-theme="luxury"] .card {
-  background: linear-gradient(160deg, rgb(var(--surface-2) / 0.9), rgb(var(--surface) / 0.9));
-  border-color: rgb(var(--accent) / 0.18);
-}
-.card-hover {
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-.card-hover:hover {
-  transform: translateY(-3px);
-  border-color: rgb(var(--accent) / 0.6);
-  box-shadow: var(--glow);
+  /* Cards */
+  .card {
+    position: relative;
+    background: rgb(var(--surface) / 0.85);
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius);
+    backdrop-filter: blur(6px);
+  }
+  [data-theme="mindset"] .card {
+    background: linear-gradient(160deg, rgb(var(--surface-2) / 0.92), rgb(var(--surface) / 0.92));
+    border-color: rgb(var(--accent) / 0.35);
+    box-shadow: inset 0 1px 0 rgb(var(--accent-2) / 0.12), 0 0 0 1px rgb(0 0 0 / 0.4);
+  }
+  /* HUD corner brackets on Mindset cards */
+  [data-theme="mindset"] .card::before,
+  [data-theme="mindset"] .card::after {
+    content: "";
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    pointer-events: none;
+    z-index: 2;
+    transition: width 0.25s ease, height 0.25s ease;
+  }
+  [data-theme="mindset"] .card::before {
+    top: -1px;
+    left: -1px;
+    border-top: 2px solid rgb(var(--accent-2));
+    border-left: 2px solid rgb(var(--accent-2));
+  }
+  [data-theme="mindset"] .card::after {
+    bottom: -1px;
+    right: -1px;
+    border-bottom: 2px solid rgb(var(--accent-2));
+    border-right: 2px solid rgb(var(--accent-2));
+  }
+  [data-theme="mindset"] .card-hover:hover::before,
+  [data-theme="mindset"] .card-hover:hover::after {
+    width: 28px;
+    height: 28px;
+  }
+  .card-hover {
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-3px);
+    border-color: rgb(var(--accent) / 0.7);
+    box-shadow: var(--glow);
+  }
+
+  /* Accent text */
+  .text-gradient {
+    background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent-2)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  [data-theme="terminal"] .text-glow {
+    text-shadow: 0 0 18px rgb(var(--accent) / 0.6);
+  }
+
+  /* Chrome lettering, like the T4 Mindset logo */
+  .chrome {
+    background: linear-gradient(180deg, #ffffff 0%, #eef2fb 42%, #9aa7c2 50%, #dfe6f5 62%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgb(var(--accent))) drop-shadow(0 0 14px rgb(var(--accent) / 0.75));
+  }
+  .brand-type {
+    font-family: var(--font-brand-family);
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  [data-theme="mindset"] .section-title {
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  [data-theme="mindset"] .section-title { /* chrome only in this design */
+    background: linear-gradient(180deg, #ffffff 0%, #eef2fb 42%, #9aa7c2 50%, #dfe6f5 62%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 0 rgb(var(--accent))) drop-shadow(0 0 12px rgb(var(--accent) / 0.6));
+    padding-right: 0.15em; /* keeps the italic overhang inside the clip */
+    line-height: 1.08;
+    background-size: 100% 1.08em; /* repeat the chrome per line */
+    background-repeat: repeat-y;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: rgb(var(--accent));
+    color: rgb(var(--bg));
+  }
+  .btn-primary:hover { box-shadow: var(--glow); filter: brightness(1.1); }
+  .btn-ghost {
+    border: 1px solid rgb(var(--accent) / 0.6);
+    color: rgb(var(--accent-2));
+  }
+  .btn-ghost:hover { background: rgb(var(--accent) / 0.12); }
+  [data-theme="terminal"] .btn { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; }
+  [data-theme="terminal"] .btn-primary { color: #fff; }
+  [data-theme="mindset"] .btn {
+    font-family: var(--font-brand-family);
+    font-style: italic;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    padding-left: 1.8rem;
+    padding-right: 1.8rem;
+  }
+  [data-theme="mindset"] .btn-primary {
+    background: linear-gradient(180deg, rgb(var(--accent-2)) -40%, rgb(var(--accent)) 60%, rgb(16 60 170) 100%);
+    color: #fff;
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.35);
+  }
+  [data-theme="mindset"] .btn-primary:hover { filter: brightness(1.2); }
+  [data-theme="mindset"] .btn-ghost {
+    border: 0;
+    background: rgb(var(--accent) / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(var(--accent-2) / 0.6);
+    color: #fff;
+  }
+
+  /* Inputs */
+  .input {
+    width: 100%;
+    background: rgb(var(--bg) / 0.7);
+    border: 1px solid rgb(var(--border));
+    border-radius: var(--radius);
+    padding: 0.7rem 0.9rem;
+    color: rgb(var(--text));
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .input:focus {
+    border-color: rgb(var(--accent));
+    box-shadow: 0 0 0 3px rgb(var(--accent) / 0.2);
+  }
+  .label {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 0.35rem;
+    color: rgb(var(--muted));
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 }
 
-/* Accent text */
-.text-gradient {
-  background: linear-gradient(90deg, rgb(var(--accent)), rgb(var(--accent-2)));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-[data-theme="terminal"] .text-glow {
-  text-shadow: 0 0 18px rgb(var(--accent) / 0.55);
-}
+[data-theme="mindset"] .font-display { font-style: italic; }
 
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
-  border-radius: var(--radius);
-  font-weight: 600;
-  transition: all 0.2s ease;
-  white-space: nowrap;
+/* Lightning flicker (Mindset design) */
+@keyframes bolt-flash {
+  0%, 86%, 100% { opacity: 0; }
+  87% { opacity: 1; }
+  88% { opacity: 0.2; }
+  90% { opacity: 0.9; }
+  94% { opacity: 0; }
 }
-.btn-primary {
-  background: rgb(var(--accent));
-  color: rgb(var(--bg));
-}
-.btn-primary:hover { box-shadow: var(--glow); filter: brightness(1.08); }
-.btn-ghost {
-  border: 1px solid rgb(var(--accent) / 0.5);
-  color: rgb(var(--accent));
-}
-.btn-ghost:hover { background: rgb(var(--accent) / 0.1); }
-[data-theme="terminal"] .btn { font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.85rem; }
-[data-theme="luxury"] .btn-primary { background: linear-gradient(135deg, rgb(var(--accent-2)), rgb(var(--accent))); }
-
-/* Inputs */
-.input {
-  width: 100%;
-  background: rgb(var(--bg) / 0.7);
-  border: 1px solid rgb(var(--border));
-  border-radius: var(--radius);
-  padding: 0.7rem 0.9rem;
-  color: rgb(var(--text));
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-.input:focus {
-  border-color: rgb(var(--accent));
-  box-shadow: 0 0 0 3px rgb(var(--accent) / 0.15);
-}
-.label {
-  display: block;
-  font-size: 0.75rem;
-  margin-bottom: 0.35rem;
-  color: rgb(var(--muted));
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
+.bolt {
+  opacity: 0;
+  animation: bolt-flash 7s linear infinite;
+  filter: drop-shadow(0 0 6px rgb(var(--accent-2))) drop-shadow(0 0 18px rgb(var(--accent)));
 }
 
 .section-pad { padding: 6rem 1rem; }
 @media (min-width: 768px) { .section-pad { padding: 7rem 1.5rem; } }
+
+:focus-visible { outline: 2px solid rgb(var(--accent-2)); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

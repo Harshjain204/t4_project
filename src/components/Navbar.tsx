@@ -16,10 +16,12 @@ export default function Navbar({ name }: { name: string }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <a href="#top" className="flex min-w-0 items-center gap-2 font-display text-lg font-bold tracking-tight">
-          <span className="t-only text-accent">&gt;_</span>
-          <span className="l-only text-accent">◆</span>
-          <span className="truncate">{name}</span>
+        <a href="#top" className="flex min-w-0 items-center gap-2 text-lg tracking-tight">
+          <span className="t-only flex min-w-0 items-center gap-2 font-display font-bold">
+            <span className="text-accent2">&gt;_</span>
+            <span className="truncate">{name}</span>
+          </span>
+          <span className="m-only brand-type chrome truncate pr-1 text-xl md:text-2xl">{name}</span>
         </a>
         <div className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (

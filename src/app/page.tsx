@@ -20,7 +20,7 @@ export default async function Home() {
   return (
     <>
       {demo && (
-        <div className="bg-accent px-4 py-2 text-center font-mono text-xs text-bg">
+        <div className="bg-accent px-4 py-2 text-center font-mono text-xs text-white">
           DEMO MODE: placeholder data. Connect Supabase (see README) to show real payouts.
         </div>
       )}

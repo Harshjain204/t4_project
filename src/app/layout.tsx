@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Exo_2, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans-family", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-family", display: "swap" });
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif-family", display: "swap", weight: ["500", "700", "800"] });
+const brand = Exo_2({ subsets: ["latin"], variable: "--font-brand-family", display: "swap", weight: ["600", "800", "900"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
-  title: "NQ Futures Trader — Payouts, Free Education & Mentorship",
+  title: "T4 Mindset | NQ Futures Trader",
   description: "Funded Nasdaq-100 futures day trader. Verified prop firm payouts, free trading videos and 1-on-1 mentorship.",
 };
 
 // Sets the saved theme before first paint so there is no flash.
-const themeScript = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='luxury'||t==='terminal')?t:'terminal'}catch(e){document.documentElement.dataset.theme='terminal'}`;
+const themeScript = `try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='terminal'||t==='mindset')?t:'mindset'}catch(e){document.documentElement.dataset.theme='mindset'}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="terminal" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" data-theme="mindset" suppressHydrationWarning className={`${sans.variable} ${mono.variable} ${brand.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

@@ -108,7 +108,7 @@ function Shell({ children, email, onSignOut }: { children: React.ReactNode; emai
       <header className="border-b border-line bg-bg/80 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
           <div className="flex items-center gap-4">
-            <a href="/" className="font-display font-bold"><span className="text-accent">◆</span> Admin</a>
+            <a href="/" className="font-display font-bold"><span className="text-accent">&gt;_</span> Admin</a>
             <a href="/" target="_blank" className="text-sm text-muted hover:text-accent">View site ↗</a>
           </div>
           <div className="flex items-center gap-3">

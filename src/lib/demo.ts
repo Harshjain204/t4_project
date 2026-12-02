@@ -5,7 +5,7 @@ import type { Payout, Settings, Video } from "./types";
  * Everything here is fake and should be replaced from the /admin dashboard.
  */
 export const demoSettings: Settings = {
-  name: "TRADER NAME",
+  name: "T4 Mindset",
   tagline: "NQ Futures Day Trader · Funded Across Multiple Prop Firms",
   bio: "Full-time Nasdaq-100 futures day trader. I trade the New York open on NQ / MNQ with a simple, rules-based process and get paid by prop firms. Here I share my payouts, free education, and offer 1-on-1 mentorship for traders serious about getting funded.",
   avatar_url: null,
