@@ -59,5 +59,25 @@ export type SiteData = {
   settings: Settings;
   payouts: Payout[];
   videos: Video[];
+  ideas: TradeIdea[];
   demo: boolean;
+};
+
+export type IdeaStatus = "open" | "win" | "loss" | "breakeven";
+
+export type TradeIdea = {
+  id: string;
+  idea_date: string; // ISO date
+  instrument: string; // NQ, MNQ…
+  direction: "long" | "short";
+  timeframe: string | null; // e.g. "5m"
+  title: string;
+  entry: number;
+  stop: number;
+  target: number;
+  exit_price: number | null; // actual exit, if different from target/stop
+  status: IdeaStatus;
+  chart_url: string | null;
+  note: string | null;
+  created_at?: string;
 };

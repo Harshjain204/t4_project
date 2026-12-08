@@ -5,6 +5,7 @@ A website for a Nasdaq-100 futures prop firm trader. It has:
 - **Brand hero**: the T4 Mindset banner with flickering lightning, and a headline total (e.g. "$100K+") he sets in the admin
 - **Payout ticker**: a scrolling strip of his most recent payouts
 - **Payout certificates**: a moving row of certificates (pauses on hover), a lightbox with ← → browsing, "Verify ↗" links, and a "Total paid out" figure calculated from his entries
+- **Trade ideas**: NQ setups with entry, stop and target, a drawn position chart (or his own screenshot), and Win / Loss / Breakeven results in points and R. Shown on the homepage and at `/trade-ideas`
 - **Free education**: YouTube embeds plus directly uploaded clips, filterable by category
 - **Socials hub**: only the platforms he fills in are shown
 - **1-on-1 mentorship applications**: saved to the database and managed in the admin
@@ -61,6 +62,7 @@ Go to **yoursite.com/admin** and sign in.
 |---|---|
 | Mentorship Requests | New applications. Set the status (new, contacted, accepted, declined), keep private notes, click the email address to reply. |
 | Payouts | Add firm, amount, date, account size, certificate screenshot and an optional verification link. "Total paid out" updates automatically. |
+| Trade Ideas | Post a setup (direction, entry, stop, target, optional chart screenshot and notes). Change the result to Win, Loss or Breakeven from the list once it plays out. Leave the exit price empty if it hit the target or stop exactly. |
 | Videos | Paste a YouTube link (recommended), or upload a short clip (50MB max on the Supabase free tier). |
 | Profile & Socials | Name, headline total, tagline, bio and social links. Leave a social field empty to hide it. |
 
@@ -72,5 +74,6 @@ Changes appear on the public site within about 30 seconds.
 - **Mentorship notifications**: requests are only stored in the dashboard, with no email alert. Supabase Database Webhooks or a Telegram bot could be added later.
 - **Spam**: the form has a honeypot field, server-side validation, database length limits and a basic rate limit. If spam becomes a problem, add Cloudflare Turnstile.
 - **Two different totals**: the big headline at the top (e.g. "$100K+") is typed in by hand, so it can include payouts he hasn't logged. "Total paid out" in the payouts section is calculated from the payouts he has entered.
+- **Where Trade Ideas appear** is set in `src/lib/config.ts`: `"section"` (homepage, latest 6), `"page"` (only `/trade-ideas`) or `"both"` (latest 3 on the homepage plus a link to the page).
 - The percentages and "SELL" in the banner image are part of the artwork, not market data.
 - Keep the risk disclosure in the footer. Showing payouts and selling mentorship is marketing, and the disclaimer is standard practice. It is not legal advice, so have it reviewed if needed.

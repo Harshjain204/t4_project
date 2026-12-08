@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Effects from "@/components/Effects";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans-family", display: "swap" });
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         <div className="backdrop" aria-hidden />
         {children}
+        <Effects />
       </body>
     </html>
   );

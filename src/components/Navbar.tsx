@@ -2,17 +2,23 @@
 
 import { useEffect, useState } from "react";
 
-const links = [
-  { href: "#payouts", label: "Payouts" },
-  { href: "#videos", label: "Free Education" },
-  { href: "#socials", label: "Socials" },
-  { href: "#mentorship", label: "Mentorship" },
-];
-
-export default function Navbar({ name }: { name: string }) {
+/**
+ * `home`: true on the homepage (links scroll), false on other pages (links go back to the homepage).
+ * `ideasHref`: where the Trade Ideas link goes ("#ideas" or "/trade-ideas").
+ */
+export default function Navbar({ name, home = true, ideasHref = "#ideas" }: { name: string; home?: boolean; ideasHref?: string }) {
+  const at = (hash: string) => (home ? hash : `/${hash}`);
+  const ideasLink = ideasHref.startsWith("#") ? at(ideasHref) : ideasHref;
+  const links = [
+    { href: at("#payouts"), label: "Payouts" },
+    { href: ideasLink, label: "Trade Ideas" },
+    { href: at("#videos"), label: "Free Education" },
+    { href: at("#socials"), label: "Socials" },
+    { href: at("#mentorship"), label: "Mentorship" },
+  ];
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState("");
+  const [active, setActive] = useState(home ? "" : ideasLink);
 
   // Scroll progress beam
   useEffect(() => {
@@ -31,7 +37,8 @@ export default function Navbar({ name }: { name: string }) {
 
   // Highlight the section currently on screen
   useEffect(() => {
-    const sections = links.map((l) => document.querySelector(l.href)).filter(Boolean) as Element[];
+    if (!home) return;
+    const sections = links.filter((l) => l.href.startsWith("#")).map((l) => document.querySelector(l.href)).filter(Boolean) as Element[];
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
@@ -40,13 +47,14 @@ export default function Navbar({ name }: { name: string }) {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [home]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-6">
-        <a href="#top" className="flex min-w-0 items-center font-mono text-lg font-bold uppercase tracking-tight md:text-xl">
-          <span className="chrome truncate">{name}</span>
+        <a href={home ? "#top" : "/"} className="flex min-w-0 items-center font-mono text-lg font-bold uppercase tracking-tight md:text-xl">
+          <span className="chrome glint truncate">{name}</span>
           <span className="ml-0.5 animate-blink text-accent2" aria-hidden>▌</span>
         </a>
         <div className="hidden items-center gap-7 lg:flex">
@@ -69,7 +77,7 @@ export default function Navbar({ name }: { name: string }) {
           ))}
         </div>
         <div className="hidden lg:block">
-          <a href="#mentorship" className="btn btn-primary px-5 py-2 text-xs">Apply</a>
+          <a href={at("#mentorship")} className="btn btn-primary px-5 py-2 text-xs">Apply</a>
         </div>
         <button className="rounded-theme border border-line p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label="Menu" aria-expanded={open}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

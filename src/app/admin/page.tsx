@@ -4,11 +4,12 @@ import { useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import PayoutsManager from "@/components/admin/PayoutsManager";
 import VideosManager from "@/components/admin/VideosManager";
+import IdeasManager from "@/components/admin/IdeasManager";
 import RequestsManager from "@/components/admin/RequestsManager";
 import SettingsManager from "@/components/admin/SettingsManager";
 import { getBrowserClient, isSupabaseConfigured } from "@/lib/supabase";
 
-type Tab = "requests" | "payouts" | "videos" | "settings";
+type Tab = "requests" | "payouts" | "ideas" | "videos" | "settings";
 
 export default function AdminPage() {
   const sb = getBrowserClient();
@@ -76,6 +77,7 @@ export default function AdminPage() {
   const tabs: { id: Tab; label: string }[] = [
     { id: "requests", label: "Mentorship Requests" },
     { id: "payouts", label: "Payouts" },
+    { id: "ideas", label: "Trade Ideas" },
     { id: "videos", label: "Videos" },
     { id: "settings", label: "Profile & Socials" },
   ];
@@ -87,7 +89,7 @@ export default function AdminPage() {
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`rounded-theme px-4 py-2 text-sm transition ${tab === t.id ? "bg-accent text-bg" : "text-muted hover:bg-surface2 hover:text-fg"}`}
+            className={`rounded-theme px-4 py-2 text-sm transition ${tab === t.id ? "bg-accent text-white" : "text-muted hover:bg-surface2 hover:text-fg"}`}
           >
             {t.label}
           </button>
@@ -95,6 +97,7 @@ export default function AdminPage() {
       </div>
       {tab === "requests" && <RequestsManager sb={sb} />}
       {tab === "payouts" && <PayoutsManager sb={sb} />}
+      {tab === "ideas" && <IdeasManager sb={sb} />}
       {tab === "videos" && <VideosManager sb={sb} />}
       {tab === "settings" && <SettingsManager sb={sb} />}
     </Shell>

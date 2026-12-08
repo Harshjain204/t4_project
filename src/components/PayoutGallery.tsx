@@ -2,8 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Payout } from "@/lib/types";
-import { computeStats, fmtDate, usd } from "@/lib/stats";
-import CountUp from "./CountUp";
+import { fmtDate, usd } from "@/lib/stats";
 import SectionHeader from "./SectionHeader";
 
 const SECONDS_PER_CARD = 5;
@@ -51,7 +50,6 @@ function Certificate({ p, onOpen, hidden }: { p: Payout; onOpen: () => void; hid
 }
 
 export default function PayoutGallery({ payouts }: { payouts: Payout[] }) {
-  const stats = useMemo(() => computeStats(payouts), [payouts]);
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   // Repeat short lists so the moving row always fills the screen, then double it for a seamless loop.
@@ -81,23 +79,12 @@ export default function PayoutGallery({ payouts }: { payouts: Payout[] }) {
   return (
     <section id="payouts" className="section-pad overflow-hidden !pb-12 md:!pb-16">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-8">
-          <SectionHeader
-            className=""
-            eyebrow="Proof of Payouts"
-            title="Payout certificates"
-            subtitle="Real withdrawals from prop firms. Tap any certificate to enlarge it."
-          />
-          <div className="card w-full p-5 sm:w-auto sm:min-w-[300px] md:p-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-muted">Total paid out</p>
-            <p className="chrome mt-1 font-mono text-4xl font-extrabold md:text-5xl">
-              <CountUp value={stats.total} prefix="$" />
-            </p>
-            <p className="mt-2 font-mono text-xs text-muted">
-              <span className="text-fg">{stats.count}</span> payouts · <span className="text-fg">{stats.firmCount}</span> prop firms
-            </p>
-          </div>
-        </div>
+        <SectionHeader
+          className="mb-10"
+          eyebrow="Proof of Payouts"
+          title="Payout certificates"
+          subtitle="Real withdrawals from prop firms. Tap any certificate to enlarge it."
+        />
       </div>
 
       {loop.length ? (

@@ -33,7 +33,7 @@ export default function Hero({ settings }: { settings: Settings }) {
               NQ · MNQ Futures · Prop Funded
             </p>
             <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.3em] text-muted">Total payouts received</p>
-            <p className="chrome mt-2 font-mono text-6xl font-extrabold leading-none tracking-tight md:text-8xl">
+            <p className="chrome glint mt-2 font-mono text-6xl font-extrabold leading-none tracking-tight md:text-8xl">
               <CountUpText text={settings.headline_total} />
             </p>
           </div>

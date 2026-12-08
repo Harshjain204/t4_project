@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { MEDIA_BUCKET } from "./supabase";
 
 /** Uploads a file to the public media bucket and returns its public URL. */
-export async function uploadMedia(sb: SupabaseClient, file: File, folder: "payouts" | "videos" | "avatar"): Promise<string> {
+export async function uploadMedia(sb: SupabaseClient, file: File, folder: "payouts" | "videos" | "ideas" | "avatar"): Promise<string> {
   const ext = file.name.split(".").pop()?.toLowerCase().replace(/[^a-z0-9]/g, "") || "bin";
   const path = `${folder}/${crypto.randomUUID()}.${ext}`;
   const { error } = await sb.storage.from(MEDIA_BUCKET).upload(path, file, { cacheControl: "31536000", upsert: false, contentType: file.type });

@@ -54,6 +54,29 @@ create table if not exists public.videos (
   constraint video_has_source check (youtube_url is not null or video_url is not null)
 );
 
+-- ---------- Trade ideas ----------
+create table if not exists public.trade_ideas (
+  id uuid primary key default gen_random_uuid(),
+  idea_date date not null default current_date,
+  instrument text not null default 'NQ',
+  direction text not null check (direction in ('long','short')),
+  timeframe text,
+  title text not null check (char_length(title) between 1 and 120),
+  entry numeric(12,2) not null check (entry > 0),
+  stop numeric(12,2) not null check (stop > 0),
+  target numeric(12,2) not null check (target > 0),
+  exit_price numeric(12,2) check (exit_price > 0),
+  status text not null default 'open' check (status in ('open','win','loss','breakeven')),
+  chart_url text,
+  note text check (char_length(note) <= 1500),
+  created_at timestamptz not null default now(),
+  -- stop and target must sit on the correct side of the entry
+  constraint idea_levels check (
+    (direction = 'long'  and stop < entry and entry < target) or
+    (direction = 'short' and target < entry and entry < stop)
+  )
+);
+
 -- ---------- Mentorship requests ----------
 create table if not exists public.mentorship_requests (
   id uuid primary key default gen_random_uuid(),
@@ -73,6 +96,7 @@ alter table public.admins enable row level security;
 alter table public.settings enable row level security;
 alter table public.payouts enable row level security;
 alter table public.videos enable row level security;
+alter table public.trade_ideas enable row level security;
 alter table public.mentorship_requests enable row level security;
 
 drop policy if exists "admins read self" on public.admins;
@@ -93,6 +117,11 @@ drop policy if exists "public read videos" on public.videos;
 create policy "public read videos" on public.videos for select using (true);
 drop policy if exists "admin write videos" on public.videos;
 create policy "admin write videos" on public.videos for all using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "public read ideas" on public.trade_ideas;
+create policy "public read ideas" on public.trade_ideas for select using (true);
+drop policy if exists "admin write ideas" on public.trade_ideas;
+create policy "admin write ideas" on public.trade_ideas for all using (public.is_admin()) with check (public.is_admin());
 
 -- Anyone may SUBMIT a request (only as status 'new', no notes); only admins can read/update/delete.
 drop policy if exists "public submit request" on public.mentorship_requests;
