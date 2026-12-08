@@ -4,4 +4,4 @@
  * - "page":    only on its own page at /trade-ideas
  * - "both":    latest 3 on the homepage, plus a "View all" link to /trade-ideas
  */
-export const TRADE_IDEAS_MODE: "section" | "page" | "both" = "section";
+export const TRADE_IDEAS_MODE: "section" | "page" | "both" = "both";
