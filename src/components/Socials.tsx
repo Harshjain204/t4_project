@@ -18,7 +18,7 @@ export default function Socials({ socials }: { socials: S }) {
   return (
     <section id="socials" className="section-pad">
       <div className="mx-auto max-w-7xl">
-        <SectionHeader cmd="connect --all" eyebrow="Follow Along" title="Find me everywhere" subtitle="Live trade recaps, market prep and community, wherever you hang out." />
+        <SectionHeader eyebrow="Follow Along" title="Find me everywhere" subtitle="Live trade recaps, market prep and community, wherever you hang out." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {entries.map((k) => {
             const raw = socials[k]!.trim();

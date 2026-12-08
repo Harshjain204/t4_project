@@ -34,7 +34,7 @@ export default function SettingsManager({ sb }: { sb: SupabaseClient }) {
     const socials = Object.fromEntries(Object.entries(s.socials).filter(([, v]) => v && String(v).trim()).map(([k, v]) => [k, String(v).trim()]));
     const { error } = await sb
       .from("settings")
-      .update({ name: s.name, tagline: s.tagline, bio: s.bio, funded_accounts: s.funded_accounts, trading_since: s.trading_since || null, socials, updated_at: new Date().toISOString() })
+      .update({ name: s.name, tagline: s.tagline, bio: s.bio, headline_total: s.headline_total.trim() || "$100K+", socials, updated_at: new Date().toISOString() })
       .eq("id", 1);
     setMsg(error ? error.message : "Saved ✓ (live within ~30s)");
     setBusy(false);
@@ -51,8 +51,8 @@ export default function SettingsManager({ sb }: { sb: SupabaseClient }) {
           <input required value={s.name} onChange={(e) => setS({ ...s, name: e.target.value })} className="input" />
         </div>
         <div>
-          <label className="label">Funded accounts (current)</label>
-          <input type="number" min={0} value={s.funded_accounts} onChange={(e) => setS({ ...s, funded_accounts: Number(e.target.value) })} className="input" />
+          <label className="label">Headline total (top of the page)</label>
+          <input required maxLength={20} placeholder="$100K+" value={s.headline_total ?? ""} onChange={(e) => setS({ ...s, headline_total: e.target.value })} className="input" />
         </div>
         <div className="md:col-span-2">
           <label className="label">Tagline</label>
@@ -61,10 +61,6 @@ export default function SettingsManager({ sb }: { sb: SupabaseClient }) {
         <div className="md:col-span-2">
           <label className="label">Bio</label>
           <textarea rows={4} value={s.bio} onChange={(e) => setS({ ...s, bio: e.target.value })} className="input" />
-        </div>
-        <div>
-          <label className="label">Trading since</label>
-          <input type="date" value={s.trading_since ?? ""} onChange={(e) => setS({ ...s, trading_since: e.target.value })} className="input" />
         </div>
       </div>
 

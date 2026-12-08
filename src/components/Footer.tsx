@@ -3,7 +3,7 @@ export default function Footer({ name }: { name: string }) {
     <footer className="border-t border-line px-4 py-12 md:px-6">
       <div className="mx-auto max-w-7xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <p className="font-display font-bold">{name}</p>
+          <p className="chrome font-mono text-lg font-bold uppercase">{name}</p>
           <p className="font-mono text-xs text-muted">© {new Date().getFullYear()} · All rights reserved</p>
         </div>
         <div className="rounded-theme border border-line bg-surface/60 p-5 text-xs leading-relaxed text-muted">

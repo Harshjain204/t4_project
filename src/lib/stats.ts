@@ -3,41 +3,14 @@ import type { Payout } from "./types";
 export type Stats = {
   total: number;
   count: number;
-  largest: number;
-  average: number;
-  firms: { firm: string; total: number; count: number }[];
-  curve: { date: string; cumulative: number }[];
-  last30: number;
+  firmCount: number;
 };
 
 export function computeStats(payouts: Payout[]): Stats {
-  const sorted = [...payouts].sort((a, b) => a.payout_date.localeCompare(b.payout_date));
-  const total = sorted.reduce((s, p) => s + p.amount, 0);
-  const count = sorted.length;
-  const largest = sorted.reduce((m, p) => Math.max(m, p.amount), 0);
-
-  const byFirm = new Map<string, { total: number; count: number }>();
-  for (const p of sorted) {
-    const f = byFirm.get(p.firm) ?? { total: 0, count: 0 };
-    f.total += p.amount;
-    f.count += 1;
-    byFirm.set(p.firm, f);
-  }
-
-  let run = 0;
-  const curve = sorted.map((p) => ({ date: p.payout_date, cumulative: (run += p.amount) }));
-
-  const cutoff = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
-  const last30 = sorted.filter((p) => p.payout_date >= cutoff).reduce((s, p) => s + p.amount, 0);
-
   return {
-    total,
-    count,
-    largest,
-    average: count ? total / count : 0,
-    firms: [...byFirm.entries()].map(([firm, v]) => ({ firm, ...v })).sort((a, b) => b.total - a.total),
-    curve,
-    last30,
+    total: payouts.reduce((s, p) => s + p.amount, 0),
+    count: payouts.length,
+    firmCount: new Set(payouts.map((p) => p.firm)).size,
   };
 }
 

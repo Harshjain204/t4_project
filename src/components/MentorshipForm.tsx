@@ -36,7 +36,6 @@ export default function MentorshipForm() {
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[1fr_1.2fr]">
         <div>
           <SectionHeader
-            cmd="./apply --mentorship"
             eyebrow="1-on-1 Mentorship"
             title="Trade with a funded trader in your corner"
             subtitle="Limited spots. Tell me about your trading and goals. I personally review every request and reach out to discuss whether we're a fit and the terms."
@@ -45,8 +44,7 @@ export default function MentorshipForm() {
             {perks.map((p) => (
               <li key={p} className="flex gap-3">
                 <span className="mt-0.5 text-accent">
-                  <span className="t-only font-mono">[✓]</span>
-                  <span className="m-only"><Bolt className="h-4 w-4" /></span>
+                  <Bolt className="h-4 w-4" />
                 </span>
                 <span className="text-fg/90">{p}</span>
               </li>

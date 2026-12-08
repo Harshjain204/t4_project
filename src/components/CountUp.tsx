@@ -2,7 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export default function CountUp({ value, prefix = "", decimals = 0, duration = 1600 }: { value: number; prefix?: string; decimals?: number; duration?: number }) {
+export default function CountUp({
+  value,
+  prefix = "",
+  suffix = "",
+  decimals = 0,
+  duration = 1600,
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  duration?: number;
+}) {
   const [n, setN] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
 
@@ -22,13 +34,26 @@ export default function CountUp({ value, prefix = "", decimals = 0, duration = 1
       raf = requestAnimationFrame(tick);
     });
     io.observe(el);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
   }, [value, duration]);
 
   return (
     <span ref={ref} className="tabular-nums">
       {prefix}
       {n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
+      {suffix}
     </span>
   );
+}
+
+/** Animates a headline like "$100K+" (the number counts up, the rest stays). Plain text if it has no number. */
+export function CountUpText({ text }: { text: string }) {
+  const m = text.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
+  if (!m) return <span>{text}</span>;
+  const raw = m[2].replace(/,/g, "");
+  const decimals = raw.includes(".") ? raw.split(".")[1].length : 0;
+  return <CountUp value={Number(raw)} prefix={m[1]} suffix={m[3]} decimals={decimals} />;
 }

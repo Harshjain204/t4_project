@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
-import ThemeToggle from "@/components/ThemeToggle";
 import PayoutsManager from "@/components/admin/PayoutsManager";
 import VideosManager from "@/components/admin/VideosManager";
 import RequestsManager from "@/components/admin/RequestsManager";
@@ -114,7 +113,6 @@ function Shell({ children, email, onSignOut }: { children: React.ReactNode; emai
           <div className="flex items-center gap-3">
             {email && <span className="hidden text-xs text-muted sm:inline">{email}</span>}
             {onSignOut && <button onClick={onSignOut} className="text-sm text-muted hover:text-down">Sign out</button>}
-            <ThemeToggle />
           </div>
         </div>
       </header>

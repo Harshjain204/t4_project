@@ -20,11 +20,12 @@ create table if not exists public.settings (
   tagline text not null default 'NQ Futures Day Trader',
   bio text not null default '',
   avatar_url text,
-  funded_accounts int not null default 0,
-  trading_since date,
+  headline_total text not null default '$100K+',
   socials jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
+-- For databases created with an older version of this file:
+alter table public.settings add column if not exists headline_total text not null default '$100K+';
 insert into public.settings (id) values (1) on conflict (id) do nothing;
 
 -- ---------- Payouts ----------

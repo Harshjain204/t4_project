@@ -13,8 +13,7 @@ export type Settings = {
   tagline: string;
   bio: string;
   avatar_url: string | null;
-  funded_accounts: number;
-  trading_since: string | null; // ISO date
+  headline_total: string; // hero headline, e.g. "$100K+"
   socials: Socials;
 };
 

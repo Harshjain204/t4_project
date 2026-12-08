@@ -56,7 +56,6 @@ export default function VideoSection({ videos, youtube }: { videos: Video[]; you
     <section id="videos" className="section-pad">
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          cmd="play ./education --free"
           eyebrow="Free Education"
           title="Learn to trade NQ, free"
           subtitle="Strategy breakdowns, prop firm tips and risk management, everything I wish I knew when I started."

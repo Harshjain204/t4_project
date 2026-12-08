@@ -9,8 +9,7 @@ export const demoSettings: Settings = {
   tagline: "NQ Futures Day Trader · Funded Across Multiple Prop Firms",
   bio: "Full-time Nasdaq-100 futures day trader. I trade the New York open on NQ / MNQ with a simple, rules-based process and get paid by prop firms. Here I share my payouts, free education, and offer 1-on-1 mentorship for traders serious about getting funded.",
   avatar_url: null,
-  funded_accounts: 12,
-  trading_since: "2021-03-01",
+  headline_total: "$100K+",
   socials: {
     youtube: "https://youtube.com/@yourchannel",
     x: "https://x.com/yourhandle",
@@ -23,7 +22,7 @@ export const demoSettings: Settings = {
 };
 
 const firms = ["Topstep", "Apex Trader Funding", "Tradeify", "Take Profit Trader", "My Funded Futures"];
-const amounts = [1850, 2400, 3120, 1500, 4200, 2750, 5100, 3600, 2200, 6400, 3900, 4800];
+const amounts = [6850, 9400, 7120, 5500, 11200, 8750, 10100, 7600, 9200, 12400, 8900, 9800];
 
 export const demoPayouts: Payout[] = amounts.map((amount, i) => {
   // Spread over the last ~12 months so stats look realistic in demo mode.
