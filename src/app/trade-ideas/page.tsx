@@ -19,7 +19,7 @@ export default async function TradeIdeasPage() {
     <>
       {demo && (
         <div className="bg-accent px-4 py-2 text-center font-mono text-xs text-white">
-          DEMO MODE: placeholder data. Connect Supabase (see README) to show real trade ideas.
+          DEMO MODE: not connected to the database yet. Payouts are real; trade ideas and videos are placeholders.
         </div>
       )}
       <Navbar name={settings.name} home={false} ideasHref={TRADE_IDEAS_MODE === "page" ? "/trade-ideas" : "#ideas"} />

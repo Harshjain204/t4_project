@@ -21,23 +21,25 @@ export const demoSettings: Settings = {
   },
 };
 
-const firms = ["Topstep", "Apex Trader Funding", "Tradeify", "Take Profit Trader", "My Funded Futures"];
-const amounts = [6850, 9400, 7120, 5500, 11200, 8750, 10100, 7600, 9200, 12400, 8900, 9800];
-
-export const demoPayouts: Payout[] = amounts.map((amount, i) => {
-  // Spread over the last ~12 months so stats look realistic in demo mode.
-  const d = new Date(Date.now() - (amounts.length - 1 - i) * 30 * 864e5 - 3 * 864e5);
-  return {
-    id: `demo-${i}`,
-    firm: firms[i % firms.length],
-    amount,
-    payout_date: d.toISOString().slice(0, 10),
-    account_size: ["50K", "100K", "150K"][i % 3],
-    image_url: null,
-    verify_url: null,
-    note: null,
-  };
-});
+/**
+ * His real payout certificates. Images live in /public/certificates.
+ * Shown until Supabase is connected; supabase/seed-payouts.sql loads the same rows into the database.
+ */
+const C = "/certificates/";
+export const demoPayouts: Payout[] = [
+  { id: "p-lifetime", firm: "My Funded Futures", amount: 26586.9, payout_date: "2026-12-10", account_size: "All accounts", image_url: C + "mff-lifetime-2026-12-10.webp", verify_url: null, note: "Lifetime payout certificate: all payouts across his My Funded Futures simulated accounts, Feb 11 – Dec 10, 2026.", lifetime: true },
+  { id: "p-lucid-1028", firm: "Lucid Trading", amount: 2948, payout_date: "2026-10-28", account_size: "Funded", image_url: C + "lucid-2026-10-28.webp", verify_url: null, note: null },
+  { id: "p-lucid-0713", firm: "Lucid Trading", amount: 1891, payout_date: "2026-07-13", account_size: "Funded", image_url: C + "lucid-2026-07-13.webp", verify_url: null, note: null },
+  { id: "p-c8wa", firm: "My Funded Futures", amount: 2127.5, payout_date: "2026-04-03", account_size: "Rapid 25K", image_url: C + "mff-rapid25k-2026-04-03-c8wa.webp", verify_url: null, note: "Certificate # C8wa" },
+  { id: "p-c8cx", firm: "My Funded Futures", amount: 969, payout_date: "2026-04-02", account_size: "Rapid 25K", image_url: C + "mff-rapid25k-2026-04-02-c8cx.webp", verify_url: null, note: "Certificate # C8CX" },
+  { id: "p-chvi", firm: "My Funded Futures", amount: 1967.68, payout_date: "2026-02-11", account_size: "Flex 50K", image_url: C + "mff-flex50k-2026-02-11-chvi.webp", verify_url: null, note: "Certificate # Chvi" },
+  ...["CKXI", "CKYF", "CKXV", "CKW4", "CKYL"].map((no) => ({
+    id: `p-${no.toLowerCase()}`, firm: "My Funded Futures", amount: 3000, payout_date: "2025-12-23", account_size: "50K",
+    image_url: `${C}mff-2025-12-23-${no.toLowerCase()}.webp`, verify_url: null, note: `Certificate # ${no}`,
+  })),
+  { id: "p-studio-003", firm: "MyFundedStudio", amount: 718, payout_date: null, account_size: "Studio 5K", image_url: C + "mff-studio-003.webp", verify_url: null, note: "Studio #003: paid in 8 trades, 38.6 min from purchase to payout request." },
+  { id: "p-studio-001", firm: "MyFundedStudio", amount: 545.2, payout_date: null, account_size: "Studio 10K", image_url: C + "mff-studio-001.webp", verify_url: null, note: "Studio #001: paid in 9 trades, 3.4 hrs from purchase to payout request." },
+];
 
 export const demoVideos: Video[] = [
   { id: "v1", title: "How I Trade the NY Open on NQ", description: "My full opening-range process, step by step.", category: "Strategy", youtube_url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", video_url: null, sort_order: 1 },

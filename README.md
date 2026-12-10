@@ -40,7 +40,8 @@ Open http://localhost:3000. With no Supabase keys, the site runs in **demo mode*
    insert into public.admins (user_id)
    select id from auth.users where email = 'TRADER_EMAIL_HERE';
    ```
-6. **Project Settings → API**: copy the Project URL and the `anon` public key into `.env.local`:
+6. *(Optional)* Run `supabase/seed-payouts.sql` the same way to load his 13 payout certificates that ship with the site.
+7. **Project Settings → API**: copy the Project URL and the `anon` public key into `.env.local`:
    ```
    NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJ...

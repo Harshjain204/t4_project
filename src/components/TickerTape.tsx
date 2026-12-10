@@ -1,9 +1,9 @@
 import type { Payout } from "@/lib/types";
-import { usd } from "@/lib/stats";
+import { money } from "@/lib/stats";
 
 /** Scrolling tape of his most recent payouts. These are real entries, not fake prices. */
 export default function TickerTape({ payouts }: { payouts: Payout[] }) {
-  const recent = payouts.slice(0, 14);
+  const recent = payouts.filter((p) => !p.lifetime).slice(0, 14);
   if (!recent.length) return null;
   const items = [...recent, ...recent];
   return (
@@ -13,7 +13,7 @@ export default function TickerTape({ payouts }: { payouts: Payout[] }) {
           <span key={`${p.id}-${i}`} className="flex items-center gap-3 whitespace-nowrap" aria-hidden={i >= recent.length}>
             <span className="text-muted">PAYOUT</span>
             <span className="font-semibold text-fg">{p.firm.toUpperCase()}</span>
-            <span className="text-up">▲ {usd(p.amount)}</span>
+            <span className="text-up">▲ {money(p.amount)}</span>
             {p.account_size && <span className="text-muted">{p.account_size}</span>}
             <span className="text-line">│</span>
           </span>

@@ -33,13 +33,18 @@ create table if not exists public.payouts (
   id uuid primary key default gen_random_uuid(),
   firm text not null,
   amount numeric(12,2) not null check (amount > 0),
-  payout_date date not null,
+  payout_date date,
+  lifetime boolean not null default false,
   account_size text,
   image_url text,
   verify_url text,
   note text,
   created_at timestamptz not null default now()
 );
+
+-- For databases created with an older version of this file:
+alter table public.payouts alter column payout_date drop not null;
+alter table public.payouts add column if not exists lifetime boolean not null default false;
 
 -- ---------- Videos ----------
 create table if not exists public.videos (

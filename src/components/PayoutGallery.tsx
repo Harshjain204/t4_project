@@ -2,10 +2,12 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Payout } from "@/lib/types";
-import { fmtDate, usd } from "@/lib/stats";
+import { fmtDate, money } from "@/lib/stats";
 import SectionHeader from "./SectionHeader";
 
 const SECONDS_PER_CARD = 5;
+
+const meta = (p: Payout) => [fmtDate(p.payout_date), p.account_size].filter(Boolean).join(" · ");
 
 function Certificate({ p, onOpen, hidden }: { p: Payout; onOpen: () => void; hidden?: boolean }) {
   return (
@@ -14,7 +16,7 @@ function Certificate({ p, onOpen, hidden }: { p: Payout; onOpen: () => void; hid
         onClick={onOpen}
         tabIndex={hidden ? -1 : 0}
         className="relative block aspect-[4/3] w-full overflow-hidden bg-surface2"
-        aria-label={`Enlarge ${p.firm} payout certificate for ${usd(p.amount)}`}
+        aria-label={`Enlarge ${p.firm} payout certificate for ${money(p.amount)}`}
       >
         {p.image_url ? (
           // eslint-disable-next-line @next/next/no-img-element
@@ -22,22 +24,23 @@ function Certificate({ p, onOpen, hidden }: { p: Payout; onOpen: () => void; hid
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-1.5 border-b border-dashed border-line">
             <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted">Certificate</span>
-            <span className="chrome font-mono text-3xl font-bold">{usd(p.amount)}</span>
+            <span className="chrome font-mono text-3xl font-bold">{money(p.amount)}</span>
             <span className="text-sm text-muted">{p.firm}</span>
           </div>
         )}
-        <span className="absolute left-3 top-3 rounded-theme bg-bg/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider text-up backdrop-blur">● Paid</span>
+        <span className={`absolute left-3 top-3 rounded-theme bg-bg/85 px-2 py-1 font-mono text-[10px] uppercase tracking-wider backdrop-blur ${p.lifetime ? "text-accent2" : "text-up"}`}>
+          {p.lifetime ? "★ Lifetime" : "● Paid"}
+        </span>
       </button>
       <div className="flex items-center justify-between gap-3 px-4 py-3">
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">{p.firm}</p>
-          <p className="font-mono text-[11px] text-muted">
-            {fmtDate(p.payout_date)}
-            {p.account_size ? ` · ${p.account_size}` : ""}
+          <p className="truncate font-mono text-[11px] text-muted">
+            {meta(p)}
           </p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-lg font-bold text-up">{usd(p.amount)}</p>
+          <p className="font-mono text-lg font-bold text-up">{money(p.amount)}</p>
           {p.verify_url && (
             <a href={p.verify_url} target="_blank" rel="noopener noreferrer" tabIndex={hidden ? -1 : 0} className="font-mono text-[11px] text-accent2 hover:underline">
               Verify ↗
@@ -109,11 +112,10 @@ export default function PayoutGallery({ payouts }: { payouts: Payout[] }) {
             <div className="flex items-center justify-between gap-3 border-b border-line p-4">
               <div className="min-w-0">
                 <p className="truncate font-semibold">
-                  {open.firm} · <span className="font-mono text-up">{usd(open.amount)}</span>
+                  {open.firm} · <span className="font-mono text-up">{money(open.amount)}</span>
                 </p>
                 <p className="font-mono text-xs text-muted">
-                  {fmtDate(open.payout_date)}
-                  {open.account_size ? ` · ${open.account_size}` : ""}
+                  {meta(open)}
                 </p>
               </div>
               <div className="flex shrink-0 items-center gap-2 font-mono text-sm">

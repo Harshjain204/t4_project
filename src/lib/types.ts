@@ -21,7 +21,8 @@ export type Payout = {
   id: string;
   firm: string;
   amount: number;
-  payout_date: string; // ISO date
+  payout_date: string | null; // ISO date; null when the certificate shows none
+  lifetime?: boolean; // a cumulative "lifetime" certificate: shown in the gallery, left out of the ticker
   account_size: string | null;
   image_url: string | null;
   verify_url: string | null;

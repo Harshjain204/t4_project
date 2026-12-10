@@ -8,11 +8,15 @@ function toIdea(x: Record<string, unknown>): TradeIdea {
   return { ...(x as TradeIdea), entry: Number(x.entry), stop: Number(x.stop), target: Number(x.target), exit_price: n(x.exit_price) };
 }
 
+/** Lifetime certificates first, then newest first; certificates without a date go last. */
+function sortPayouts(list: Payout[]): Payout[] {
+  return [...list].sort((a, b) => Number(!!b.lifetime) - Number(!!a.lifetime) || (b.payout_date ?? "").localeCompare(a.payout_date ?? ""));
+}
+
 export async function getSiteData(): Promise<SiteData> {
   const sb = getServerClient();
   if (!sb) {
-    const payouts = [...demoPayouts].sort((a, b) => b.payout_date.localeCompare(a.payout_date));
-    return { settings: demoSettings, payouts, videos: demoVideos, ideas: demoIdeas, demo: true };
+    return { settings: demoSettings, payouts: sortPayouts(demoPayouts), videos: demoVideos, ideas: demoIdeas, demo: true };
   }
 
   const [s, p, v, t] = await Promise.all([
@@ -27,7 +31,7 @@ export async function getSiteData(): Promise<SiteData> {
   const settings: Settings = { ...demoSettings, ...(s.data ?? {}), socials: { ...(s.data?.socials ?? {}) } };
   return {
     settings,
-    payouts: ((p.data ?? []) as Payout[]).map((x) => ({ ...x, amount: Number(x.amount) })),
+    payouts: sortPayouts(((p.data ?? []) as Payout[]).map((x) => ({ ...x, amount: Number(x.amount) }))),
     videos: (v.data ?? []) as Video[],
     ideas: (t.data ?? []).map(toIdea),
     demo: false,
